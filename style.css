@@ -1,0 +1,185 @@
+
+
+/* =============================
+      FUENTE ESTILO APPLE
+   ============================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+/* ================================
+   🌈 COMBINACIÓN DE COLORES (FONDO)
+================================ */
+body {
+    background: linear-gradient(135deg, #0f0f0f, #1a1a1a, #111111);
+    background-size: 300% 300%;
+    animation: grad 12s ease infinite;
+    font-family: 'Segoe UI', sans-serif;
+    margin: 0;
+    padding: 0;
+    color: white;
+    
+    padding-top: 120px; /* ← AGREGA ESTO */
+}
+
+@keyframes grad {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+/* ================================
+        ESPACIADO GLOBAL
+================================ */
+section {
+    width: 80%;
+    margin: 50px auto;   /* MÁS ESPACIO ENTRE BLOQUES */
+    padding: 30px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 15px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 0 25px rgba(0, 255, 170, 0.1);
+}
+
+/* ================================
+         TITULOS Y TEXTO
+================================ */
+h1, h2 {
+    text-align: center;
+    color: #2af0a2;
+    text-shadow: 0 0 10px rgba(42, 240, 162, 0.5);
+    margin-bottom: 20px;      /* SEPARACIÓN BAJO EL TÍTULO */
+}
+
+p, h3, h4 {
+    line-height: 1.6;         /* TEXTO MÁS “ESPACIADO” */
+    margin-bottom: 20px;      /* RESPIRA MÁS */
+    text-align: center;
+    color: #e9e9e9;
+}
+
+/* ================================
+             BOTONES
+================================ */
+.boton {
+    display: block;
+    margin: 35px auto;   /* MÁS ESPACIO ENTRE BOTONES */
+    width: 230px;
+    padding: 15px;
+    text-align: center;
+    font-size: 18px;
+    border-radius: 50px;
+    background: #2af0a2;
+    color: #0f0f0f;
+    font-weight: bold;
+    text-decoration: none;
+    transition: .3s;
+    box-shadow: 0 0 18px rgba(42, 240, 162, 0.7);
+}
+
+.boton:hover {
+    background: #55ffc0;
+    box-shadow: 0 0 26px rgba(42, 240, 162, 1);
+}
+
+/* ================================
+          FORMULARIOS
+================================ */
+input, select {
+    width: 92%;
+    padding: 14px;
+    margin: 12px auto;
+    border-radius: 10px;
+    border: 2px solid #2af0a2;
+    background: rgba(255, 255, 255, 0.06);
+    color: white;
+    font-size: 16px;
+    display: block;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border-color: #55ffc0;
+    box-shadow: 0 0 14px rgba(42, 240, 162, 1);
+}
+
+/* ================================
+            TABLAS
+================================ */
+table {
+    width: 90%;
+    margin: 30px auto;   /* SEPARACIÓN DE TABLAS */
+    border-collapse: collapse;
+    background: rgba(255, 255, 255, 0.04);
+    backdrop-filter: blur(6px);
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+th {
+    background: #2af0a2;
+    color: #0f0f0f;
+    padding: 14px;
+    font-size: 18px;
+}
+
+td {
+    padding: 12px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+    color: #ffffff;
+}
+
+/* ================================
+        MENÚ SUPERIOR (HEADER)
+================================ */
+header {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    padding: 15px 0;
+    position: fixed; /* SE QUEDA PEGADO ARRIBA */
+    top: 0;
+    left: 0;
+    z-index: 100;
+    box-shadow: 0 0 15px rgba(42, 240, 162, 0.3);
+}
+
+nav {
+    width: 90%;
+    margin: auto;
+    display: flex;
+    justify-content: center; /* CENTRAR LOS BOTONES */
+    gap: 35px; /* SEPARACIÓN ENTRE BOTONES */
+}
+
+nav a {
+    color: #2af0a2;
+    text-decoration: none;
+    font-size: 20px;
+    font-weight: bold;
+    transition: 0.3s;
+    padding: 10px 15px;
+    border-radius: 10px;
+}
+
+nav a:hover {
+    background: rgba(42, 240, 162, 0.2);
+    box-shadow: 0 0 12px rgba(42, 240, 162, 0.6);
+}
+
+/* ================================
+             FOOTER
+================================ */
+footer {
+    text-align: center;
+    color: #cccccc;
+    margin-top: 40px;
+    padding: 20px;
+}
+

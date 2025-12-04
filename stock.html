@@ -1,0 +1,59 @@
+<!DOCTYPE HTML>
+<html lang="es">
+<link rel="stylesheet" href="style.css">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Stock</title>
+</head>
+
+<body>
+    <h1>Bienvenido Al Stock de Pods Store!</h1>
+    <p>A continuación verás todos los stock de audífonos y productos de Pods Store!</p>
+
+    <h2>AirPods 3ra Generación</h2>
+    <p>Stock: <span id="s3">0</span></p>
+
+    <h2>AirPods 4ta Generación</h2>
+    <p>Stock: <span id="s4">0</span></p>
+
+    <h2>Fundas</h2>
+    <p>Stock: <span id="sfundas">0</span></p>
+
+    <h2>Magsafe</h2>
+    <p>Stock: <span id="smagsafe">0</span></p>
+
+    <h2>Otros</h2>
+    <p>Stock: <span id="sotros">0</span></p>
+
+    <p>Cambia el Stock tú mismo!</p>
+    <a href="cambiastock.html">Cambia Stock!</a>
+
+    <!-- Script Supabase al final -->
+    <script type="module">
+        import { createClient } from 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm'
+
+        const supabaseUrl = 'https://bawwrhjcxddutlnlxqru.supabase.co'
+        const supabaseKey = 'sb_publishable_wjw_09bjE6F6Skl6GE4BSA_0QsZCtnD'
+        const supabase = createClient(supabaseUrl, supabaseKey)
+
+        async function cargarStock() {
+            let { data, error } = await supabase.from('productos').select('*')
+            if (error) console.error(error)
+            else {
+                document.getElementById("s3").textContent = data.find(p => p.nombre=="AirPods 3ra Gen").stock
+                document.getElementById("s4").textContent = data.find(p => p.nombre=="AirPods 4ta Gen").stock
+                document.getElementById("sfundas").textContent = data.find(p => p.nombre=="Fundas").stock
+                document.getElementById("smagsafe").textContent = data.find(p => p.nombre=="Magsafe").stock
+                document.getElementById("sotros").textContent = data.find(p => p.nombre=="Otros").stock
+            }
+        }
+
+        window.onload = cargarStock
+        window.actualizarStock = async (nombre, nuevoStock) => {
+            const { error } = await supabase.from('productos').update({ stock: nuevoStock }).eq('nombre', nombre)
+            if (error) console.error(error)
+        }
+    </script>
+</body>
+</html>
